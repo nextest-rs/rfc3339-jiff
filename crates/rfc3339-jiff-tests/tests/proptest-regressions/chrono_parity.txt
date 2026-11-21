@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc b3f4fe933397be6209c80bbf947f1ded19bc56074e3267c9d27402e56f84a411 # shrinks to input = _OutputMatchesChronoArgs { value: 1970-01-01T00:00:00.001Z }
