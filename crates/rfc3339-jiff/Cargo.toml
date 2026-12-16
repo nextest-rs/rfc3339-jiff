@@ -1,0 +1,33 @@
+[package]
+name = "rfc3339-jiff"
+description = "Strict RFC 3339 timestamps for jiff"
+version = "0.1.0"
+readme = "README.md"
+repository = "https://github.com/nextest-rs/rfc3339-jiff"
+documentation = "https://docs.rs/rfc3339-jiff"
+keywords = ["rfc3339", "jiff", "timestamp", "datetime", "parser"]
+categories = ["date-and-time", "parser-implementations", "encoding"]
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["std"]
+std = []
+
+[package.metadata.docs.rs]
+all-features = true
+
+[package.metadata.release]
+pre-release-replacements = [
+    { file = "../../CHANGELOG.md", search = "Unreleased", replace = "[{{version}}]", min = 1 },
+    { file = "../../CHANGELOG.md", search = "ReleaseDate", replace = "{{date}}", min = 1 },
+    { file = "../../CHANGELOG.md", search = "<!-- next-header -->", replace = "<!-- next-header -->\n## Unreleased - ReleaseDate\n", exactly = 1 },
+    { file = "../../CHANGELOG.md", search = "<!-- next-url -->", replace = "<!-- next-url -->\n[{{version}}]: https://github.com/nextest-rs/rfc3339-jiff/releases/tag/rfc3339-jiff-{{version}}", exactly = 1 },
+]
+
+[package.metadata.cargo-sync-rdme.badge.badges]
+license = true
+crates-io = true
+docs-rs = true
+rust-version = true
