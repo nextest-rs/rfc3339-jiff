@@ -5,6 +5,9 @@ publish = false
 edition.workspace = true
 license.workspace = true
 
+[package.metadata.release]
+release = false
+
 [lints]
 workspace = true
 
