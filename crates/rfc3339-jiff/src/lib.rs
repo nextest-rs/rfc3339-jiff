@@ -108,17 +108,20 @@
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 //!
-//! The [`Ord`] implementation compares the timestamp first, then the offset:
+//! [`Rfc3339Timestamp`] doesn't implement [`Ord`], because there is no
+//! meaningful order between two values that represent the same instant with
+//! different offsets. To compare or sort values, or to use them as keys in an
+//! ordered map, use the instant returned by [`Rfc3339Timestamp::timestamp`]:
 //!
 //! ```
 //! # use rfc3339_jiff::Rfc3339Timestamp;
-//! let pacific: Rfc3339Timestamp = "2024-12-19T14:22:33-08:00".parse()?;
-//! let utc: Rfc3339Timestamp = "2024-12-19T22:22:33Z".parse()?;
-//! assert_eq!(pacific.timestamp(), utc.timestamp());
-//! assert_ne!(pacific, utc);
-//! // The Pacific timestamp, being `-08:00`, is considered to be less
-//! // than the UTC timestamp.
-//! assert!(pacific < utc);
+//! let earlier: Rfc3339Timestamp = "2024-12-19T22:22:33Z".parse()?;
+//! let later: Rfc3339Timestamp = "2024-12-19T14:22:34-08:00".parse()?;
+//! assert!(earlier.timestamp() < later.timestamp());
+//!
+//! let mut timestamps = [later, earlier];
+//! timestamps.sort_by_key(|timestamp| timestamp.timestamp());
+//! assert_eq!(timestamps, [earlier, later]);
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 //!

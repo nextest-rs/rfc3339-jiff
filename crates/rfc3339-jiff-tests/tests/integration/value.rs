@@ -122,14 +122,11 @@ fn timestamp_max_is_valid_in_every_offset() {
 }
 
 #[test]
-fn equality_hash_and_order() {
+fn equality_and_hash() {
     let utc = "2024-12-19T22:22:33Z"
         .parse::<Rfc3339Timestamp>()
         .expect("valid");
     let pacific = "2024-12-19T14:22:33-08:00"
-        .parse::<Rfc3339Timestamp>()
-        .expect("valid");
-    let later_pacific = "2024-12-19T14:22:34-08:00"
         .parse::<Rfc3339Timestamp>()
         .expect("valid");
 
@@ -137,11 +134,6 @@ fn equality_hash_and_order() {
     assert_ne!(
         utc, pacific,
         "same instant, different offsets are not equal"
-    );
-    assert!(pacific < utc, "same instant orders by offset");
-    assert!(
-        utc < later_pacific,
-        "instants order first, whatever the offset"
     );
 
     let set: HashSet<_> = [utc, pacific, utc].into_iter().collect();

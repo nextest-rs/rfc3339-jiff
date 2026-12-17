@@ -33,8 +33,11 @@ use jiff::{
 ///   named time zones with daylight saving time information like
 ///   `America/Los_Angeles`. `Rfc3339Timestamp` can only represent fixed
 ///   offsets.
-/// * The [`Eq`], [`Ord`], and [`Hash`] implementations for [`ZonedDateTime`]
-///   ignore the offset. For `Rfc3339Timestamp`, they include the offset.
+/// * The [`Eq`] and [`Hash`] implementations for [`ZonedDateTime`] ignore the
+///   offset. For `Rfc3339Timestamp`, they include the offset.
+/// * [`ZonedDateTime`] implements [`Ord`], comparing instants.
+///   `Rfc3339Timestamp` doesn't implement [`Ord`]. To order values, compare
+///   the instants returned by [`timestamp`](Self::timestamp).
 /// * [`ZonedDateTime`] is only [`Clone`], while `Rfc3339Timestamp` is also
 ///   [`Copy`].
 /// * [`ZonedDateTime`] includes APIs for arithmetic, rounding, and time zone
@@ -86,18 +89,19 @@ use jiff::{
 ///
 /// The [`Eq`] implementation compares both the timestamp and the offset, so two
 /// values that represent the same instant but were written with different
-/// offsets are not equal. The [`Ord`] implementation compares the timestamp
-/// first, then the offset:
+/// offsets are not equal. There is no [`Ord`] implementation, because such
+/// values have no meaningful order. To order values, compare the instants
+/// returned by [`timestamp`](Self::timestamp):
 ///
 /// ```
 /// # use rfc3339_jiff::Rfc3339Timestamp;
 /// let pacific: Rfc3339Timestamp = "2024-12-19T14:22:33-08:00".parse()?;
 /// let utc: Rfc3339Timestamp = "2024-12-19T22:22:33Z".parse()?;
-/// assert_eq!(pacific.timestamp(), utc.timestamp());
 /// assert_ne!(pacific, utc);
-/// // The Pacific timestamp, being `-08:00`, is considered to be less
-/// // than the UTC timestamp.
-/// assert!(pacific < utc);
+/// assert_eq!(pacific.timestamp(), utc.timestamp());
+///
+/// let later: Rfc3339Timestamp = "2024-12-19T14:22:34-08:00".parse()?;
+/// assert!(utc.timestamp() < later.timestamp());
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
 ///
@@ -176,9 +180,8 @@ use jiff::{
 /// [`Serialize`]: serde_core::Serialize
 /// [`Deserialize`]: serde_core::Deserialize
 /// [RFC 3339]: https://www.rfc-editor.org/info/rfc3339/
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Rfc3339Timestamp {
-    // The field order is important for the Ord implementation.
     timestamp: Timestamp,
     offset: Offset,
 }

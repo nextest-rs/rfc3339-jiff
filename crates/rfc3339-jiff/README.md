@@ -146,16 +146,19 @@ assert_eq!(pacific.timestamp(), utc.timestamp());
 assert_ne!(pacific, utc);
 ````
 
-The [`Ord`] implementation compares the timestamp first, then the offset:
+[`Rfc3339Timestamp`] doesn’t implement [`Ord`], because there is no
+meaningful order between two values that represent the same instant with
+different offsets. To compare or sort values, or to use them as keys in an
+ordered map, use the instant returned by [`Rfc3339Timestamp::timestamp`]:
 
 ````rust
-let pacific: Rfc3339Timestamp = "2024-12-19T14:22:33-08:00".parse()?;
-let utc: Rfc3339Timestamp = "2024-12-19T22:22:33Z".parse()?;
-assert_eq!(pacific.timestamp(), utc.timestamp());
-assert_ne!(pacific, utc);
-// The Pacific timestamp, being `-08:00`, is considered to be less
-// than the UTC timestamp.
-assert!(pacific < utc);
+let earlier: Rfc3339Timestamp = "2024-12-19T22:22:33Z".parse()?;
+let later: Rfc3339Timestamp = "2024-12-19T14:22:34-08:00".parse()?;
+assert!(earlier.timestamp() < later.timestamp());
+
+let mut timestamps = [later, earlier];
+timestamps.sort_by_key(|timestamp| timestamp.timestamp());
+assert_eq!(timestamps, [earlier, later]);
 ````
 
 ### Other output formats
@@ -262,6 +265,7 @@ that mostly follows [`jiff`]’s.
 [`Display`]: https://doc.rust-lang.org/stable/core/fmt/trait.Display.html "trait core::fmt::Display"
 [`Eq`]: https://doc.rust-lang.org/stable/core/cmp/trait.Eq.html "trait core::cmp::Eq"
 [`Ord`]: https://doc.rust-lang.org/stable/core/cmp/trait.Ord.html "trait core::cmp::Ord"
+[`Rfc3339Timestamp::timestamp`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/timestamp/struct.Rfc3339Timestamp.html#method.timestamp "method rfc3339_jiff::timestamp::Rfc3339Timestamp::timestamp"
 [`DateTimePrinter`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/fmt/printer/struct.DateTimePrinter.html "struct rfc3339_jiff::fmt::printer::DateTimePrinter"
 [`ZonedDateTime`]: https://docs.rs/jiff/1.0.1/jiff/zoned/struct.ZonedDateTime.html "struct jiff::zoned::ZonedDateTime"
 [`DateTimeParser::parse_zoned_datetime`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/fmt/parser/struct.DateTimeParser.html#method.parse_zoned_datetime "method rfc3339_jiff::fmt::parser::DateTimeParser::parse_zoned_datetime"
