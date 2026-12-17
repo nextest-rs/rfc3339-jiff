@@ -28,6 +28,13 @@ powerset-no-std *args:
 generate-readmes:
     cargo +stable sync-rdme --toolchain {{nightly_toolchain}} -p rfc3339-jiff --all-features
 
+# The fuzz crate is its own workspace, so we have to update it as part of the
+# pre-release hook.
+
+# Update generated files for a release (run by cargo-release as its pre-release hook)
+pre-release: generate-readmes
+    cargo update --manifest-path fuzz/Cargo.toml -p rfc3339-jiff
+
 # Without -Zrustdoc-map, links to jiff only work if cargo happens to finish
 # jiff's docs before rendering ours. Sadly, with --no-deps, the ordering isn't
 # guaranteed, resulting in links sometimes being rendered as plain text.
