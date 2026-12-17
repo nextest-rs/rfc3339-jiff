@@ -3,6 +3,8 @@
 <!-- next-header -->
 ## Unreleased - ReleaseDate
 
+## [0.2.0] - 2026-12-17
+
 ### Changed
 
 - Drop `PartialOrd` and `Ord` from `Rfc3339Timestamp` because it doesn't really make sense to have.
@@ -16,4 +18,5 @@
 Initial release.
 
 <!-- next-url -->
+[0.2.0]: https://github.com/nextest-rs/rfc3339-jiff/releases/tag/rfc3339-jiff-0.2.0
 [0.1.0]: https://github.com/nextest-rs/rfc3339-jiff/releases/tag/rfc3339-jiff-0.1.0

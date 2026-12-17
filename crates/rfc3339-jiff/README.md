@@ -255,7 +255,7 @@ that mostly follows [`jiff`]’s.
 [RFC 3339]: https://www.rfc-editor.org/info/rfc3339/
 [`jiff`]: https://docs.rs/jiff/1.0.1/jiff/index.html "mod jiff"
 [jiff::fmt::temporal]: https://docs.rs/jiff/1.0.1/jiff/fmt/temporal/index.html "mod jiff::fmt::temporal"
-[`Rfc3339Timestamp`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/timestamp/struct.Rfc3339Timestamp.html "struct rfc3339_jiff::timestamp::Rfc3339Timestamp"
+[`Rfc3339Timestamp`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/timestamp/struct.Rfc3339Timestamp.html "struct rfc3339_jiff::timestamp::Rfc3339Timestamp"
 [`chrono`]: https://docs.rs/chrono/latest/chrono/struct.DateTime.html#method.parse_from_rfc3339
 [`jiff::Timestamp`]: https://docs.rs/jiff/1.0.1/jiff/timestamp/struct.Timestamp.html "struct jiff::timestamp::Timestamp"
 [RFC 9557]: https://www.rfc-editor.org/info/rfc9557/
@@ -265,19 +265,19 @@ that mostly follows [`jiff`]’s.
 [`Display`]: https://doc.rust-lang.org/stable/core/fmt/trait.Display.html "trait core::fmt::Display"
 [`Eq`]: https://doc.rust-lang.org/stable/core/cmp/trait.Eq.html "trait core::cmp::Eq"
 [`Ord`]: https://doc.rust-lang.org/stable/core/cmp/trait.Ord.html "trait core::cmp::Ord"
-[`Rfc3339Timestamp::timestamp`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/timestamp/struct.Rfc3339Timestamp.html#method.timestamp "method rfc3339_jiff::timestamp::Rfc3339Timestamp::timestamp"
-[`DateTimePrinter`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/fmt/printer/struct.DateTimePrinter.html "struct rfc3339_jiff::fmt::printer::DateTimePrinter"
+[`Rfc3339Timestamp::timestamp`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/timestamp/struct.Rfc3339Timestamp.html#method.timestamp "method rfc3339_jiff::timestamp::Rfc3339Timestamp::timestamp"
+[`DateTimePrinter`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/fmt/printer/struct.DateTimePrinter.html "struct rfc3339_jiff::fmt::printer::DateTimePrinter"
 [`ZonedDateTime`]: https://docs.rs/jiff/1.0.1/jiff/zoned/struct.ZonedDateTime.html "struct jiff::zoned::ZonedDateTime"
-[`DateTimeParser::parse_zoned_datetime`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/fmt/parser/struct.DateTimeParser.html#method.parse_zoned_datetime "method rfc3339_jiff::fmt::parser::DateTimeParser::parse_zoned_datetime"
-[`DateTimePrinter::zoned_datetime_to_string`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/fmt/printer/struct.DateTimePrinter.html#method.zoned_datetime_to_string "method rfc3339_jiff::fmt::printer::DateTimePrinter::zoned_datetime_to_string"
-[`RangeError`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/error/enum.RangeError.html "enum rfc3339_jiff::error::RangeError"
-[`Rfc3339Timestamp::new`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/timestamp/struct.Rfc3339Timestamp.html#method.new "associated function rfc3339_jiff::timestamp::Rfc3339Timestamp::new"
-[`Rfc3339Timestamp::now_utc`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/timestamp/struct.Rfc3339Timestamp.html#method.now_utc "associated function rfc3339_jiff::timestamp::Rfc3339Timestamp::now_utc"
+[`DateTimeParser::parse_zoned_datetime`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/fmt/parser/struct.DateTimeParser.html#method.parse_zoned_datetime "method rfc3339_jiff::fmt::parser::DateTimeParser::parse_zoned_datetime"
+[`DateTimePrinter::zoned_datetime_to_string`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/fmt/printer/struct.DateTimePrinter.html#method.zoned_datetime_to_string "method rfc3339_jiff::fmt::printer::DateTimePrinter::zoned_datetime_to_string"
+[`RangeError`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/error/enum.RangeError.html "enum rfc3339_jiff::error::RangeError"
+[`Rfc3339Timestamp::new`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/timestamp/struct.Rfc3339Timestamp.html#method.new "associated function rfc3339_jiff::timestamp::Rfc3339Timestamp::new"
+[`Rfc3339Timestamp::now_utc`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/timestamp/struct.Rfc3339Timestamp.html#method.now_utc "associated function rfc3339_jiff::timestamp::Rfc3339Timestamp::now_utc"
 [`serde_core`]: https://docs.rs/serde_core/1.0.230/serde_core/index.html "mod serde_core"
 [`proptest`]: https://docs.rs/proptest/1.11.0/proptest/index.html "mod proptest"
 [`Arbitrary`]: https://docs.rs/proptest/1.11.0/proptest/arbitrary/traits/trait.Arbitrary.html "trait proptest::arbitrary::traits::Arbitrary"
-[`ParseError`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/error/struct.ParseError.html "struct rfc3339_jiff::error::ParseError"
-[`DateTimePrinter::print_rfc3339_timestamp`]: https://docs.rs/rfc3339-jiff/0.1.0/rfc3339_jiff/fmt/printer/struct.DateTimePrinter.html#method.print_rfc3339_timestamp "method rfc3339_jiff::fmt::printer::DateTimePrinter::print_rfc3339_timestamp"
+[`ParseError`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/error/struct.ParseError.html "struct rfc3339_jiff::error::ParseError"
+[`DateTimePrinter::print_rfc3339_timestamp`]: https://docs.rs/rfc3339-jiff/0.2.0/rfc3339_jiff/fmt/printer/struct.DateTimePrinter.html#method.print_rfc3339_timestamp "method rfc3339_jiff::fmt::printer::DateTimePrinter::print_rfc3339_timestamp"
 [jiff#crate-features]: https://docs.rs/jiff/1.0.1/jiff/index.html "mod jiff"
 <!-- cargo-sync-rdme ]] -->
 

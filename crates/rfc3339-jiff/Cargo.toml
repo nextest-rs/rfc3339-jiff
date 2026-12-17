@@ -1,7 +1,7 @@
 [package]
 name = "rfc3339-jiff"
 description = "Strict RFC 3339 timestamps for jiff"
-version = "0.1.0"
+version = "0.2.0"
 readme = "README.md"
 repository = "https://github.com/nextest-rs/rfc3339-jiff"
 documentation = "https://docs.rs/rfc3339-jiff"
