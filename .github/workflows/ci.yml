@@ -22,13 +22,16 @@ jobs:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab # v2
       - name: Install just, cargo-hack, and cargo-sync-rdme
-        uses: taiki-e/install-action@5b4d68e2e660441203ab128a23676f1e4faf1532 # v2
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: just,cargo-hack,cargo-sync-rdme
       - name: Lint (clippy)
         run: just powerset clippy --all-targets
       - name: Lint (rustfmt)
         run: cargo xfmt --check
+      # The fuzz crate is its own workspace.
+      - name: Check the fuzz target
+        run: cargo check --manifest-path fuzz/Cargo.toml --locked
       # Pin to a specific nightly for compatibility with cargo-sync-rdme.
       - name: Get nightly toolchain version
         id: nightly
@@ -53,8 +56,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30 # stable
       - uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab # v2
+      - name: Install just
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: just
       - name: Build rustdoc
-        run: cargo doc --all-features
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: just rustdoc
 
   build:
     name: Build and test
@@ -77,14 +86,50 @@ jobs:
         with:
           key: ${{ matrix.rust-version }}
       - name: Install latest nextest release
-        uses: taiki-e/install-action@cbc0d781df01b1867f3d6401299786f6193ad0b1 # nextest
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: nextest
       - name: Install just
-        uses: taiki-e/install-action@6d97d0d47ea06f0bb4e81bc7911476e7cc61b312 # just
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: just
       - name: Install cargo-hack
-        uses: taiki-e/install-action@4d1d2b7d18af83a17255d92a76d0c8ed8fd146a6 # cargo-hack
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-hack
       - name: Build
         run: just powerset build
       - name: Run tests
         run: just powerset nextest run
       - name: Run doctests
         run: just powerset test --doc
+      - name: Run tests without std
+        run: just powerset-no-std nextest run
+
+  no-std:
+    name: Build no_std for ${{ matrix.target }} (${{ matrix.rust-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # This target doesn't have `std`, so the build fails if the crate (or
+        # jiff with the same features) uses `std` by accident.
+        target:
+          - thumbv7m-none-eabi
+        # 1.85 is the MSRV
+        rust-version: ["1.85", stable]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88 # master
+        with:
+          toolchain: ${{ matrix.rust-version }}
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@82a92a6e8fbeee089604da2575dc567ae9ddeaab # v2
+        with:
+          key: ${{ matrix.rust-version }}
+      - name: Install just and cargo-hack
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: just,cargo-hack
+      - name: Build
+        run: just powerset-no-std build --target ${{ matrix.target }}

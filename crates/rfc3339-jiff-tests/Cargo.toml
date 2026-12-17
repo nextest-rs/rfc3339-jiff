@@ -1,0 +1,19 @@
+[package]
+name = "rfc3339-jiff-tests"
+version = "0.1.0"
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+chrono.workspace = true
+ciborium.workspace = true
+jiff = { workspace = true, features = ["std"] }
+proptest = { workspace = true, features = ["default"] }
+rfc3339-jiff = { workspace = true, features = ["proptest1", "serde"] }
+serde.workspace = true
+serde_json.workspace = true
+test-strategy.workspace = true

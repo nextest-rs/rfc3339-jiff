@@ -6,17 +6,39 @@ readme = "README.md"
 repository = "https://github.com/nextest-rs/rfc3339-jiff"
 documentation = "https://docs.rs/rfc3339-jiff"
 keywords = ["rfc3339", "jiff", "timestamp", "datetime", "parser"]
-categories = ["date-and-time", "parser-implementations", "encoding"]
+categories = [
+    "date-and-time",
+    "parser-implementations",
+    "encoding",
+    "no-std",
+    "no-std::no-alloc",
+]
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 
+[lints]
+workspace = true
+
+[dependencies]
+jiff.workspace = true
+proptest = { workspace = true, optional = true }
+serde_core = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
 [features]
 default = ["std"]
-std = []
+std = ["alloc", "jiff/std", "serde_core?/std"]
+alloc = ["jiff/alloc", "serde_core?/alloc"]
+serde = ["dep:serde_core"]
+proptest1 = ["dep:proptest"]
 
 [package.metadata.docs.rs]
 all-features = true
+rustdoc-args = ["--cfg=doc_cfg"]
 
 [package.metadata.release]
 pre-release-replacements = [
